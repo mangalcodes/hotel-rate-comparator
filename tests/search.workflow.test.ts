@@ -77,6 +77,8 @@ test('hotel search with a local Temporal server and real HTTP suppliers', { time
     const result = await response.json() as Result;
     assert.equal(response.status, status, JSON.stringify(result));
     assert.match(response.headers.get('X-Workflow-Id') ?? '', /^hotel-/);
+    if (A === 'timeout') assert.equal(result.comparison.A, 'timeout');
+    if (A === 'error') assert.equal(result.comparison.A, 'failed');
     if ('best' in result) {
       assert.equal(status, 200);
       assert.deepEqual(result.best, result.comparison[result.best.supplier]);
@@ -108,6 +110,9 @@ test('hotel search with a local Temporal server and real HTTP suppliers', { time
     });
     await t.test('both fail', async () => {
       assert.equal(await search('Goa', 'error', 'error', 502), 'Hotel suppliers unavailable');
+    });
+    await t.test('an outage plus an empty list is not confirmed unavailability', async () => {
+      assert.equal(await search('Goa', 'error', 'empty', 502), 'Hotel suppliers unavailable');
     });
     await t.test('one empty', async () => {
       assert.equal(await search('Goa', 'empty', 'normal'), 'B');
