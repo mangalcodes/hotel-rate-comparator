@@ -4,27 +4,26 @@ Staywise compares nightly hotel prices from two simulated suppliers. React displ
 
 ## Run locally
 
-Use Node.js 22.12+ (tested on Node 24), npm and the [Temporal CLI](https://docs.temporal.io/cli). No cloud account or API key is needed.
+Use Node.js 22.12+ (tested on Node 24) and npm. No global Temporal installation, cloud account or API key is needed.
 
 ```sh
 git clone https://github.com/mangalcodes/hotel-rate-comparator.git
 cd hotel-rate-comparator
 npm ci
+npm start
 ```
 
-In one terminal, start the local Temporal service and leave it running.
+Open [Staywise](http://127.0.0.1:5173) once the worker reports `RUNNING`. Explore workflow histories at [Temporal UI](http://127.0.0.1:8233).
 
-```sh
-temporal server start-dev --ip 127.0.0.1
-```
+`npm start` starts an in-memory Temporal server on `127.0.0.1:7233`, then launches the API, worker and frontend. It shares the test suite's cached CLI. The first run or a cache refresh requires internet access unless `TEMPORAL_CLI_PATH` points to an existing binary. Press Ctrl+C to stop the processes. The local workflow history ends with that server.
 
-In a second terminal, from the project directory, start the API, worker and React dev server.
+### Using a separate Temporal server
+
+If Temporal is already running, use `npm run dev` instead of `npm start`. You can also start your own server with the [Temporal CLI](https://docs.temporal.io/cli) in a separate terminal using `temporal server start-dev --ip 127.0.0.1`.
 
 ```sh
 npm run dev
 ```
-
-Open [Staywise](http://127.0.0.1:5173) once the worker reports `RUNNING`. Explore workflow histories at [Temporal UI](http://127.0.0.1:8233).
 
 For separate logs, run these scripts in three terminals instead of `npm run dev`.
 
@@ -112,7 +111,7 @@ All settings are optional. Set them before starting the processes that use them.
 
 | Variable | Default |
 | --- | --- |
-| `TEMPORAL_ADDRESS` | `127.0.0.1:7233` |
+| `TEMPORAL_ADDRESS` | `127.0.0.1:7233` (custom addresses apply to `npm run dev`) |
 | `TEMPORAL_NAMESPACE` | `default` |
 | `TEMPORAL_TASK_QUEUE` | `hotel-search` |
 | `PORT` | `3000` |

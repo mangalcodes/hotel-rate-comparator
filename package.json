@@ -15,7 +15,8 @@
     "backend": "node --import tsx src/server.ts",
     "test:workflow": "npm run build:server && node --enable-source-maps --test .build/tests/*.workflow.test.js",
     "frontend": "vite",
-    "dev": "concurrently -k -n api,worker,web \"npm run backend\" \"npm run worker\" \"npm run frontend\"",
+    "start": "node --import tsx scripts/dev.ts --local-temporal",
+    "dev": "node --import tsx scripts/dev.ts",
     "build": "npm run typecheck && vite build"
   },
   "dependencies": {
