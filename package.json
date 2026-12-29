@@ -10,9 +10,10 @@
     "typecheck": "tsc --noEmit && tsc -p web",
     "test": "npm run test:unit && npm run test:workflow",
     "test:unit": "node --import tsx --test tests/*.unit.test.ts",
-    "worker": "node --import tsx src/worker.ts",
+    "build:server": "tsc --noEmit false --sourceMap --outDir .build",
+    "worker": "npm run build:server && node --enable-source-maps .build/src/worker.js",
     "backend": "node --import tsx src/server.ts",
-    "test:workflow": "node --import tsx --test tests/*.workflow.test.ts",
+    "test:workflow": "npm run build:server && node --enable-source-maps --test .build/tests/*.workflow.test.js",
     "frontend": "vite",
     "dev": "concurrently -k -n api,worker,web \"npm run backend\" \"npm run worker\" \"npm run frontend\"",
     "build": "npm run typecheck && vite build"

@@ -96,10 +96,15 @@ Normal requests take 350–849 ms. `delay` takes 2.5 seconds, `timeout` takes 10
 | `npm test` | Unit tests followed by the workflow suite |
 | `npm run test:unit` | Rate selection, validation, HTTP mocks, retry classification and activity cancellation |
 | `npm run test:workflow` | [End-to-end scenarios](tests/search.workflow.test.ts) through Express, a real local Temporal service, a worker and HTTP mocks |
+| `npm run build:server` | Compile the server, worker and tests to JavaScript in `.build/` |
 | `npm run typecheck` | Server, tests, browser code and Vite configuration |
 | `npm run build` | Type checking and production frontend build in `dist/` |
 
 Tests start their own servers on free ports. The Temporal test environment downloads and caches its CLI on first use. To use an existing binary offline, set `TEMPORAL_CLI_PATH` to its absolute path. In PowerShell, run `$env:TEMPORAL_CLI_PATH = (Get-Command temporal).Source` before `npm test`.
+
+### Windows workflow startup
+
+Both `npm run worker` and `npm run test:workflow` compile the TypeScript first. Temporal bundles the generated JavaScript, so these commands work even when SWC's native binding fails to load. After updating an earlier checkout, run `npm test` again and restart any running worker. Use the npm scripts to keep the generated files current.
 
 ## Configuration and limitations
 
