@@ -8,10 +8,11 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test": "npm run test:unit",
+    "test": "npm run test:unit && npm run test:workflow",
     "test:unit": "node --import tsx --test tests/*.unit.test.ts",
     "worker": "node --import tsx src/worker.ts",
-    "backend": "node --import tsx src/server.ts"
+    "backend": "node --import tsx src/server.ts",
+    "test:workflow": "node --import tsx --test tests/*.workflow.test.ts"
   },
   "dependencies": {
     "@temporalio/activity": "1.28.0",
