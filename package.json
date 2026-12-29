@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "npm run test:unit",
     "test:unit": "node --import tsx --test tests/*.unit.test.ts",
-    "worker": "node --import tsx src/worker.ts"
+    "worker": "node --import tsx src/worker.ts",
+    "backend": "node --import tsx src/server.ts"
   },
   "dependencies": {
     "@temporalio/activity": "1.28.0",
